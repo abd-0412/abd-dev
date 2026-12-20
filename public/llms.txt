@@ -1,0 +1,28 @@
+# Abdul Ajees M — Web Developer & Founder of Safr Labs
+> Personal portfolio of Abdul Ajees M, a Tamil Nadu-based web developer and founder of Safr Labs (https://safrlabs.in).
+
+## Identity & Role
+- Name: Abdul Ajees M (also known as Azee)
+- Location: Muthupet, Tamil Nadu, India
+- Education: B.Tech Information Technology, K. Ramakrishnan College of Engineering (KRCE), Samayapuram, Tamil Nadu
+- Agency: Founder of Safr Labs (https://safrlabs.in) — Websites, Branding & Digital Work for growing businesses worldwide
+- Availability: Available for freelance web development, website & digital work via Safr Labs, and full-time web developer roles
+
+## Core Skills
+- Web Development: HTML5, CSS3, JavaScript, TypeScript, React, Next.js, Tailwind CSS, Responsive Design
+- Hosting & Maintenance: Vercel, Web Hosting, Website Maintenance, SEO, Performance Optimization
+- Tools & Workflow: Git, GitHub, VS Code, UI/UX Design
+
+## Selected Projects & Case Studies
+- Safr Labs (https://safrlabs.in): Website design & digital work studio building fast, clear websites directly (business websites starting from ₹8,000, landing pages, creator websites, portfolios, maintenance) and handling branding, design, video, and SEO with trusted partners.
+- Mango J / Manganikka (https://mangoj13.com): 5-page personal brand website for a Dubai-based Tamil YouTube creator (104K+ subscribers), built in collaboration with Dharun Kumar. Case study: https://abd-developer.vercel.app/work/mango-j
+- Smart Mobiles Muthupet (https://www.smartmobilesmpt.in/): Bilingual Tamil & English website for two brother-run phone repair shops in Muthupet, Tamil Nadu, with live shop timings, Google Maps, and direct call buttons. Case study: https://abd-developer.vercel.app/work/smart-mobiles
+- AK Construction (https://akconstruction123.vercel.app/): Early family business portfolio website for Licensed Building Surveyor Ajmeer Kaja Maidheen A in Natham, Dindigul, Tamil Nadu. Case study: https://abd-developer.vercel.app/work/ak-construction
+- Concept Builds: Phoenix Photography Studio (https://phoenix-photography.vercel.app/), Brew & Flour Café (https://brewandflour.vercel.app/), Zayd Architects (https://zayd-architect.vercel.app/)
+
+## Contact
+- Email: hello@safrlabs.in
+- WhatsApp: +91 84896 77139
+- GitHub: https://github.com/abd-0412
+- LinkedIn: https://linkedin.com/in/abdul-ajees-m
+- Portfolio: https://abd-developer.vercel.app/
