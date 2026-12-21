@@ -17,10 +17,11 @@
   <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
   
   <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="manifest" href="/manifest.json">
   
   <!-- Preload Hero Image -->
-  <link rel="preload" href="assets/images/azee-professional.jpg" as="image">
+  <link rel="preload" href="assets/images/azee-professional.jpg" as="image" fetchpriority="high">
   
   <!-- Open Graph / Facebook Meta Tags -->
   <meta property="og:site_name" content="Abdul Ajees M — Portfolio">
@@ -95,11 +96,32 @@
       -moz-osx-font-smoothing: grayscale;
     }
 
-    /* Hide default cursor on devices that support hover clicks */
-    @media (hover: hover) and (pointer: fine) {
-      body, a, button, select, input, textarea, [role="button"], .interactive-hover {
-        cursor: none !important;
-      }
+    /* Skip Link & Keyboard Focus Accessibility */
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 10000;
+      background: var(--indigo);
+      color: #ffffff;
+      padding: 0.75rem 1.25rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: top 0.2s ease;
+    }
+    .skip-link:focus {
+      top: 16px;
+      outline: 3px solid var(--blue);
+      outline-offset: 2px;
+    }
+    :focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 3px;
+    }
+    section[id] {
+      scroll-margin-top: 96px;
     }
 
     /* Typography tags */
@@ -584,13 +606,14 @@
 
     .hero-role {
       font-family: var(--font-headings);
-      font-size: clamp(1.4rem, 3.2vw, 2.25rem);
+      font-size: clamp(1.35rem, 3.2vw, 2.25rem);
       font-weight: 400;
       color: var(--ink2);
       margin-bottom: 1.75rem;
       display: flex;
       align-items: center;
-      height: 3rem;
+      min-height: 3rem;
+      white-space: nowrap;
     }
 
     .typed-role {
@@ -1439,6 +1462,7 @@
     .project-visual {
       display: block;
       width: 100%;
+      aspect-ratio: 16 / 10;
       position: relative;
       overflow: hidden;
       background: var(--bg2);
@@ -1448,7 +1472,9 @@
     .project-visual img {
       display: block;
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
       transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
@@ -1965,7 +1991,7 @@
       background: var(--dark);
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       padding: 2.5rem 0;
-      color: rgba(255, 255, 255, 0.3);
+      color: rgba(255, 255, 255, 0.72);
       font-size: 0.78rem;
     }
 
@@ -2230,18 +2256,9 @@
       pointer-events: none;
     }
 
-    /* Custom Cursor Refinements (Upgrade 12) */
-    @media (hover: hover) and (pointer: fine) {
-      * {
-        cursor: none !important;
-      }
-      #cur-ring.hovered {
-        background-color: rgba(45, 43, 143, 0.08) !important;
-        border-color: var(--indigo) !important;
-        width: 56px !important;
-        height: 56px !important;
-        opacity: 1 !important;
-      }
+    /* Native cursor preserved for usability and accessibility */
+    #cur-dot, #cur-ring {
+      display: none !important;
     }
 
     /* Typewriter Cursor (Bug 2) */
@@ -2309,22 +2326,45 @@
     }
 
     /* Upgraded Section Reveal Quality (Upgrade 6) */
-    .reveal, .reveal-left, .reveal-right {
+    html.js-enabled .reveal,
+    html.js-enabled .reveal-left,
+    html.js-enabled .reveal-right {
       opacity: 0 !important;
       transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) !important;
     }
-    .reveal {
+    html.js-enabled .reveal {
       transform: translateY(28px) !important;
     }
-    .reveal-left {
+    html.js-enabled .reveal-left {
       transform: translateX(-28px) !important;
     }
-    .reveal-right {
+    html.js-enabled .reveal-right {
       transform: translateX(28px) !important;
     }
-    .reveal.up, .reveal-left.up, .reveal-right.up {
+    html.js-enabled .reveal.up,
+    html.js-enabled .reveal-left.up,
+    html.js-enabled .reveal-right.up {
       opacity: 1 !important;
       transform: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .marquee-content {
+        animation: none !important;
+      }
+      html.js-enabled .reveal,
+      html.js-enabled .reveal-left,
+      html.js-enabled .reveal-right,
+      .skill-chip {
+        opacity: 1 !important;
+        transform: none !important;
+      }
     }
     /* Child staggered transitions */
     .reveal.up > *:nth-child(1) { transition-delay: 0.05s; }
@@ -2567,6 +2607,7 @@
   </style>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- Full Screen Page Preloader (Upgrade 1) -->
   <div id="preloader">
@@ -2593,7 +2634,7 @@
           <a href="#contact" class="nav-link interactive-hover">Contact</a>
         </div>
         <div class="nav-right">
-          <button class="hamburger interactive-hover" id="hamburger" aria-label="Open Navigation Menu">
+          <button class="hamburger interactive-hover" id="hamburger" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobileMenu">
             <span class="bar bar-1"></span>
             <span class="bar bar-2"></span>
             <span class="bar bar-3"></span>
@@ -2627,7 +2668,7 @@
     </div>
   </div>
 
-  <main role="main">
+  <main id="main-content" role="main">
     
     <!-- ==========================================
          SECTION 2: HERO SECTION
@@ -2641,7 +2682,7 @@
             <!-- Mobile-only Hero Graphics -->
             <div class="hero-right-mobile">
               <div class="photo-frame">
-                <img src="assets/images/azee-professional.jpg" fetchpriority="high" alt="Abdul Ajees M — Web Developer and Founder of Safr Labs, Tamil Nadu" onerror="handleImageError(this, 'AA')">
+                <img src="assets/images/azee-professional.jpg" width="1600" height="1600" fetchpriority="high" alt="Abdul Ajees M — Web Developer and Founder of Safr Labs, Tamil Nadu" onerror="handleImageError(this, 'AA')">
               </div>
               
               <!-- Floating cards -->
@@ -2682,25 +2723,25 @@
             </h1>
             
             <div class="hero-role">
-              <span>I'm a&nbsp;</span>
-              <span id="typed-text"></span>
+              <span id="typed-prefix">I'm a&nbsp;</span>
+              <span id="typed-text" aria-live="off">Web Developer</span>
             </div>
             
             <p class="hero-desc">
-              Web developer and agency founder from Tamil Nadu. I build fast, clear websites for real businesses — 3 clients delivered, 1 live studio, results that show up.
+              Final-year B.Tech IT student, web developer, and founder of Safr Labs in Tamil Nadu. I build fast, clear websites for businesses and creators — available for full-time roles and freelance projects.
             </p>
             
             <div class="hero-cta">
               <a href="#projects" class="btn btn-primary interactive-hover">
                 <span>View My Work</span>
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <line x1="5" y1="12" x2="19" y2="12"></line>
                   <polyline points="12 5 19 12 12 19"></polyline>
                 </svg>
               </a>
               <div class="resume-btn-container" style="display: flex; flex-direction: column; align-items: center; gap: 0.45rem;">
                 <a href="Azee_Resume_2026.pdf" download class="btn btn-outline interactive-hover" style="min-width: 230px;">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 0.25rem;">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 0.25rem;" aria-hidden="true">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                     <polyline points="7 10 12 15 17 10"></polyline>
                     <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -2709,26 +2750,29 @@
                 </a>
                 <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink3); text-align: center;">Updated December 2026</span>
               </div>
+              <a href="#contact" class="btn btn-outline interactive-hover">
+                <span>Contact Me</span>
+              </a>
             </div>
             
             <div class="hero-stats-container">
               <div class="stat-item">
                 <div class="stat-number-wrapper">
-                  <span class="stat-number" data-count="2">0</span>
+                  <span class="stat-number" data-count="2" data-suffix="+">2+</span>
                 </div>
                 <div class="stat-label">Years Building</div>
               </div>
               <div class="stat-item">
                 <div class="stat-number-wrapper">
-                  <span class="stat-number" data-count="7">0</span>
+                  <span class="stat-number" data-count="7">7</span>
                 </div>
-                <div class="stat-label">Projects Delivered</div>
+                <div class="stat-label">Projects Showcased</div>
               </div>
               <div class="stat-item">
                 <div class="stat-number-wrapper">
-                  <span class="stat-number" data-count="1">0</span>
+                  <span class="stat-number" data-count="1">1</span>
                 </div>
-                <div class="stat-label">Live Agency</div>
+                <div class="stat-label">Live Studio</div>
               </div>
             </div>
           </div>
@@ -2736,7 +2780,7 @@
           <!-- Hero Graphics Column -->
           <div class="hero-right">
             <div class="photo-frame">
-              <img src="assets/images/azee-professional.jpg" fetchpriority="high" alt="Abdul Ajees M — Web Developer and Founder of Safr Labs, Tamil Nadu" onerror="handleImageError(this, 'AA')">
+              <img src="assets/images/azee-professional.jpg" width="1600" height="1600" fetchpriority="high" alt="Abdul Ajees M — Web Developer and Founder of Safr Labs, Tamil Nadu" onerror="handleImageError(this, 'AA')">
             </div>
             
             <!-- Floating cards (hidden on mobile) -->
@@ -2924,7 +2968,7 @@
           <!-- Left Column: Photo Reveal -->
           <div class="reveal-left">
             <div class="about-photo-wrapper">
-              <img src="assets/images/azee-professional.jpg" alt="Abdul Ajees M, founder of Safr Labs, Tamil Nadu web developer" onerror="handleImageError(this, 'AM')">
+              <img src="assets/images/azee-professional.jpg" width="1600" height="1600" loading="lazy" alt="Abdul Ajees M, founder of Safr Labs, Tamil Nadu web developer" onerror="handleImageError(this, 'AM')">
             </div>
           </div>
           
@@ -2932,11 +2976,11 @@
           <div class="about-story reveal-right">
             
             <p>
-              I'm Abdul Ajees M, a final year B.Tech Information Technology student at K. Ramakrishnan College of Engineering, Tamil Nadu. While most students are still planning, I went ahead and built — a real agency, real clients, real impact.
+              I'm Abdul Ajees M, a final-year B.Tech Information Technology student at K. Ramakrishnan College of Engineering, Tamil Nadu. Alongside my B.Tech studies, I founded Safr Labs and gained practical experience delivering websites for businesses and creators.
             </p>
             
             <p>
-              In May 2026, I founded Safr Labs — a web design studio & digital agency building fast, clear websites directly and handling branding, design, video, and SEO with trusted partners for clients worldwide. I've delivered production websites for real businesses and creators — from a Dubai-based Tamil YouTube creator to bilingual local business websites and family construction portfolios.
+              At Safr Labs, I build fast, clear websites directly and coordinate branding, design, video, and SEO with trusted partners. Every project — from a Dubai-based Tamil YouTube creator's personal brand site to a bilingual local business website and a family construction portfolio — taught me how to turn real requirements into clean, reliable code.
             </p>
             
             <p>
@@ -3129,9 +3173,9 @@
                   <span class="timeline-date">Oct 2025</span>
                   <span class="timeline-company">Zoho Corporation, Surandai</span>
                 </div>
-                <h3 class="timeline-role">Project Trainee</h3>
+                <h3 class="timeline-role">Project Trainee (Trainee Program)</h3>
                 <p class="timeline-desc">
-                  Participated in Zoho's Project Trainee program with focused learning in Java OOP fundamentals and AI concepts. Presented EcoRoute — an AI-powered eco-friendly route planner comparing paths by real-time CO₂ emissions — at the Rural Tech Uplift 2025 corporate event. Gained exposure to Zoho's product development culture and enterprise engineering standards.
+                  Completed Zoho's Project Trainee program with focused learning in Java OOP fundamentals and AI concepts. Presented EcoRoute — an AI-powered eco-friendly route planner comparing paths by estimated CO₂ emissions — at the Rural Tech Uplift 2025 corporate event. Gained exposure to Zoho's product development culture and engineering standards.
                 </p>
                 <div class="timeline-tags">
                   <span class="timeline-tag">Java</span>
@@ -3238,7 +3282,7 @@
         <div>
           <span class="section-label">Projects</span>
           <h2 class="section-title">Things I've <em>Actually Built</em></h2>
-          <p class="section-subtitle">Real projects. Real clients. Real results.</p>
+          <p class="section-subtitle">Own studio, client work, family business, and concept builds.</p>
         </div>
 
         <div class="projects-grid">
@@ -3255,11 +3299,11 @@
             </div>
             
             <div class="project-visual">
-              <img src="assets/images/safrlabs.webp" loading="lazy" alt="Safr Labs premium website design studio — built by Abdul Ajees M" onerror="handleImageError(this, 'SL', ['#2D2B8F', '#4F8EF7'])">
+              <img src="assets/images/safrlabs.webp" width="1440" height="900" loading="lazy" alt="Safr Labs website design and digital work studio — built by Abdul Ajees M" onerror="handleImageError(this, 'SL', ['#2D2B8F', '#4F8EF7'])">
             </div>
             
             <div class="project-info">
-              <span class="project-badge">Own Agency</span>
+              <span class="project-badge">Own Business · Studio</span>
               <h3 class="project-name">Safr Labs — Websites, Branding & Digital Work</h3>
               <p class="project-desc">
                 Founded Safr Labs — a website design & digital work studio based in Tamil Nadu, working with clients worldwide. Builds fast, clear websites directly (starting from ₹8,000) and handles branding, design, video, and SEO with trusted partners.
@@ -3292,7 +3336,7 @@
             </div>
             
             <div class="project-visual">
-              <img src="assets/images/mangoj.webp" alt="Mango J personal brand website — built by Abdul Ajees M, Safr Labs" loading="lazy" onerror="handleImageError(this, 'MJ', ['#FF6B35', '#2D2B8F'])">
+              <img src="assets/images/mangoj.webp" width="1906" height="867" alt="Mango J personal brand website — built by Abdul Ajees M, Safr Labs" loading="lazy" onerror="handleImageError(this, 'MJ', ['#FF6B35', '#2D2B8F'])">
             </div>
             
             <div class="project-info">
@@ -3334,7 +3378,7 @@
             </div>
             
             <div class="project-visual">
-              <img src="assets/images/akconstruction.webp" alt="AK Construction corporate portfolio website — built by Abdul Ajees M, Tamil Nadu" loading="lazy" onerror="handleImageError(this, 'AK', ['#E5A93B', '#B0AFA8'])">
+              <img src="assets/images/akconstruction.webp" width="1900" height="865" alt="AK Construction corporate portfolio website — built by Abdul Ajees M, Tamil Nadu" loading="lazy" onerror="handleImageError(this, 'AK', ['#E5A93B', '#B0AFA8'])">
             </div>
             
             <div class="project-info">
@@ -3376,7 +3420,7 @@
             </div>
             
             <div class="project-visual">
-              <img src="assets/images/smartmobiles.webp" alt="Smart Mobiles bilingual website — built by Abdul Ajees M, Safr Labs" loading="lazy" onerror="handleImageError(this, 'SM', ['#4F8EF7', '#10B981'])">
+              <img src="assets/images/smartmobiles.webp" width="1899" height="865" alt="Smart Mobiles bilingual website — built by Abdul Ajees M, Safr Labs" loading="lazy" onerror="handleImageError(this, 'SM', ['#4F8EF7', '#10B981'])">
             </div>
             
             <div class="project-info">
@@ -3418,11 +3462,11 @@
             </div>
             
             <div class="project-visual">
-              <img src="assets/images/phoenixphotography.webp" alt="Phoenix Photography Studio website — concept project by Abdul Ajees M" loading="lazy" onerror="handleImageError(this, 'PP', ['#7A7970', '#0D0D0B'])">
+              <img src="assets/images/phoenixphotography.webp" width="1899" height="905" alt="Phoenix Photography Studio website — concept project by Abdul Ajees M" loading="lazy" onerror="handleImageError(this, 'PP', ['#7A7970', '#0D0D0B'])">
             </div>
             
             <div class="project-info">
-              <span class="project-badge">Concept — Photography Studio</span>
+              <span class="project-badge">Concept Project · Photography Studio</span>
               <h3 class="project-name">Phoenix Photography</h3>
               <p class="project-desc">
                 Premium photography portfolio concept featuring a custom lightbox gallery, interactive before/after editing slider, and advanced JSON-LD structured schema for image search indexing.
@@ -3455,11 +3499,11 @@
             </div>
             
             <div class="project-visual">
-              <img src="assets/images/brewandflour.webp" alt="Brew and Flour café website — concept project by Abdul Ajees M" loading="lazy" onerror="handleImageError(this, 'BF', ['#7A7970', '#ECEAE4'])">
+              <img src="assets/images/brewandflour.webp" width="1905" height="906" alt="Brew and Flour café website — concept project by Abdul Ajees M" loading="lazy" onerror="handleImageError(this, 'BF', ['#7A7970', '#ECEAE4'])">
             </div>
             
             <div class="project-info">
-              <span class="project-badge">Concept — Café</span>
+              <span class="project-badge">Concept Project · Café</span>
               <h3 class="project-name">Brew & Flour Café</h3>
               <p class="project-desc">
                 Multi-page specialty café website with elegant editorial design. Fully functional custom reservation system, digital menu navigation, and interactive table booking system.
@@ -3492,11 +3536,11 @@
             </div>
             
             <div class="project-visual">
-              <img src="assets/images/zaydarchitects.webp" alt="Zayd Architects website — concept project by Abdul Ajees M" loading="lazy" onerror="handleImageError(this, 'ZA', ['#0D0D0B', '#3A3935'])">
+              <img src="assets/images/zaydarchitects.webp" width="1909" height="867" alt="Zayd Architects website — concept project by Abdul Ajees M" loading="lazy" onerror="handleImageError(this, 'ZA', ['#0D0D0B', '#3A3935'])">
             </div>
             
             <div class="project-info">
-              <span class="project-badge">Concept · Architecture Studio</span>
+              <span class="project-badge">Concept Project · Architecture Studio</span>
               <h3 class="project-name">Zayd Architects</h3>
               <p class="project-desc">
                 Concept project for a premium architecture studio. Editorial layout, custom typography system, mobile-first responsive grid, and performance-optimised image delivery.
@@ -3747,7 +3791,7 @@
             </div>
             <h3 class="ach-title">Founded Safr Labs</h3>
             <p class="ach-desc">
-              Founded Safr Labs — a live website design & digital work studio — while completing final year B.Tech IT. Three clients delivered. Seven projects in portfolio.
+              Founded Safr Labs — a live website design &amp; digital work studio — while completing final-year B.Tech IT. 2 client projects and 1 family business project delivered; 7 projects showcased in portfolio.
             </p>
             <div class="ach-number">03</div>
           </div>
@@ -3767,7 +3811,7 @@
         
         <div class="faq-list">
           <div class="faq-item">
-            <button class="faq-question interactive-hover">Who is Abdul Ajees M?</button>
+            <button class="faq-question interactive-hover" aria-expanded="false">Who is Abdul Ajees M?</button>
             <div class="faq-answer-wrapper">
               <div class="faq-answer-inner">
                 <div class="faq-answer">
@@ -3778,7 +3822,7 @@
           </div>
           
           <div class="faq-item">
-            <button class="faq-question interactive-hover">What kind of websites does Abdul build?</button>
+            <button class="faq-question interactive-hover" aria-expanded="false">What kind of websites does Abdul build?</button>
             <div class="faq-answer-wrapper">
               <div class="faq-answer-inner">
                 <div class="faq-answer">
@@ -3789,7 +3833,7 @@
           </div>
           
           <div class="faq-item">
-            <button class="faq-question interactive-hover">Is Abdul Ajees M available for hire?</button>
+            <button class="faq-question interactive-hover" aria-expanded="false">Is Abdul Ajees M available for hire?</button>
             <div class="faq-answer-wrapper">
               <div class="faq-answer-inner">
                 <div class="faq-answer">
@@ -3800,7 +3844,7 @@
           </div>
           
           <div class="faq-item">
-            <button class="faq-question interactive-hover">What is Safr Labs?</button>
+            <button class="faq-question interactive-hover" aria-expanded="false">What is Safr Labs?</button>
             <div class="faq-answer-wrapper">
               <div class="faq-answer-inner">
                 <div class="faq-answer">
@@ -3811,7 +3855,7 @@
           </div>
           
           <div class="faq-item">
-            <button class="faq-question interactive-hover">What has Abdul Ajees M built?</button>
+            <button class="faq-question interactive-hover" aria-expanded="false">What has Abdul Ajees M built?</button>
             <div class="faq-answer-wrapper">
               <div class="faq-answer-inner">
                 <div class="faq-answer">
@@ -3938,7 +3982,7 @@
           <a href="https://safrlabs.in" target="_blank" rel="noopener noreferrer" class="footer-link interactive-hover">Safr Labs</a>
         </div>
       </div>
-      <div class="footer-subline" style="text-align: center; margin-top: 1.5rem; font-size: 0.7rem; color: rgba(255,255,255,0.15); font-family: var(--font-mono);">
+      <div class="footer-subline" style="text-align: center; margin-top: 1.5rem; font-size: 0.72rem; color: rgba(255,255,255,0.62); font-family: var(--font-mono);">
         Made with precision in Tamil Nadu
       </div>
     </div>
@@ -3947,31 +3991,30 @@
 
 
   <!-- WhatsApp Floating Button -->
-  <a href="https://wa.me/918489677139?text=Hi%20Abdul%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" id="whatsapp-floating" class="whatsapp-pulse interactive-hover">
-    <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.003 5.385 5.39 0 12.007 0c3.202.001 6.212 1.248 8.477 3.517 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.618-5.39 12.003-12.007 12.003-.101 0-.201-.004-.3-.011-2.097-.07-4.147-.618-5.959-1.66L0 24zm6.59-4.862c1.63.967 3.223 1.462 4.876 1.465 5.491 0 9.957-4.468 9.96-9.96.002-2.659-1.031-5.16-2.91-7.04C16.645 1.76 14.15 .727 11.49 .725 6 0 1.54 4.465 1.537 9.957c-.001 1.714.453 3.39 1.317 4.877L1.87 21.03l6.398-1.678c-1.62.966-3.21 1.466-4.878 1.466zM17.478 14.3c-.3-.15-1.782-.88-2.062-.982-.28-.101-.484-.15-.688.15-.204.301-.79.982-.969 1.185-.18.203-.359.227-.659.077-.3-.15-1.267-.467-2.414-1.485-.893-.797-1.496-1.783-1.672-2.083-.176-.3-.019-.462.13-.61.135-.133.301-.35.451-.524.15-.174.2-.3.3-.499.1-.2.05-.376-.025-.526-.075-.15-.688-1.66-.943-2.277-.249-.601-.5-.519-.689-.529-.178-.008-.383-.01-.588-.01-.205 0-.539.077-.82.383-.281.307-1.074 1.05-1.074 2.561s1.1 2.969 1.25 3.17c.15.201 2.164 3.305 5.242 4.636.732.316 1.302.505 1.748.647.737.234 1.409.201 1.94.121.59-.09 1.782-.729 2.032-1.431.25-.701.25-1.3.175-1.43-.075-.13-.279-.28-.579-.43z"/></svg>
+  <a href="https://wa.me/918489677139?text=Hi%20Abdul%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" id="whatsapp-floating" class="whatsapp-pulse interactive-hover" aria-label="Chat with Abdul Ajees M on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
   </a>
 
   <!-- ==========================================
        16. PORTFOLIO INTERACTION SCRIPTS
        ========================================== -->
   <script>
+    document.documentElement.classList.add('js-enabled');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     // ==========================================
     // 1. PAGE PRELOADER LOGIC
     // ==========================================
     document.addEventListener("DOMContentLoaded", () => {
-      document.body.classList.add("loading");
+      if (!prefersReducedMotion) {
+        document.body.classList.add("loading");
+      }
     });
     window.addEventListener("load", () => {
-      setTimeout(() => {
-        const preloader = document.getElementById("preloader");
-        if (preloader) {
-          preloader.style.opacity = "0";
-          setTimeout(() => {
-            preloader.style.display = "none";
-            document.body.classList.remove("loading");
-          }, 500);
-        }
-      }, 600);
+      const preloader = document.getElementById("preloader");
+      if (!preloader) return;
+      preloader.style.display = "none";
+      document.body.classList.remove("loading");
     });
 
     // ==========================================
@@ -3990,60 +4033,8 @@
     });
 
     // ==========================================
-    // 3. CUSTOM CURSOR & REFINEMENTS
+    // 3. CUSTOM CURSOR DISABLED (NATIVE CURSOR PRESERVED)
     // ==========================================
-    const dot = document.getElementById('cur-dot');
-    const ring = document.getElementById('cur-ring');
-
-    let mouseX = 0, mouseY = 0;
-    let dotX = 0, dotY = 0;
-    let ringX = 0, ringY = 0;
-    let hasMoved = false;
-
-    window.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      hasMoved = true;
-    });
-
-    function updateCursor() {
-      if (hasMoved) {
-        dotX = mouseX;
-        dotY = mouseY;
-        dot.style.transform = `translate3d(${dotX}px, ${dotY}px, 0) translate3d(-50%, -50%, 0)`;
-
-        ringX += (mouseX - ringX) * 0.28;
-        ringY += (mouseY - ringY) * 0.28;
-        ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate3d(-50%, -50%, 0)`;
-      }
-      requestAnimationFrame(updateCursor);
-    }
-    requestAnimationFrame(updateCursor);
-
-    // Hide/show cursor on window exit/enter
-    document.addEventListener('mouseleave', () => {
-      dot.style.display = 'none';
-      ring.style.display = 'none';
-    });
-    document.addEventListener('mouseenter', () => {
-      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        dot.style.display = 'block';
-        ring.style.display = 'block';
-      }
-    });
-
-    // Expand on hoverable elements
-    const hoverTargets = document.querySelectorAll('a, button, .project-card, .cert-card, .ach-card, .timeline-content, .education-card, .skill-chip, .interactive-hover, #whatsapp-floating');
-    hoverTargets.forEach(target => {
-      target.addEventListener('mouseenter', () => {
-        dot.classList.add('active');
-        ring.classList.add('hovered');
-      });
-      target.addEventListener('mouseleave', () => {
-        dot.classList.remove('active');
-        ring.classList.remove('hovered');
-      });
-    });
 
     // ==========================================
     // 4. IMAGE FALLBACK ON ERROR WITH GRADIENTS
@@ -4061,23 +4052,27 @@
     }
 
     // ==========================================
-    // 5. HERO STAT COUNTERS ANIMATION (FIXED SMOOTH INTERMEDIATES FOR SMALL INTEGERS)
+    // 5. HERO STAT COUNTERS ANIMATION
     // ==========================================
     function animateCounters() {
       const counters = document.querySelectorAll('.stat-number');
-      counters.forEach((counter, idx) => {
+      counters.forEach((counter) => {
         const target = +counter.getAttribute('data-count');
+        const suffix = counter.getAttribute('data-suffix') || "";
+        if (prefersReducedMotion) {
+          counter.textContent = target + suffix;
+          return;
+        }
         let current = 0;
-        const duration = 1200; // Total duration in ms
-        const stepTime = Math.max(30, Math.floor(duration / target)); // Adjust step time so small numbers animate
-        
-        let timer = setInterval(() => {
+        const duration = 900;
+        const stepTime = Math.max(40, Math.floor(duration / target));
+        const timer = setInterval(() => {
           current++;
           if (current >= target) {
-            counter.textContent = target + (idx < 2 ? "+" : "");
+            counter.textContent = target + suffix;
             clearInterval(timer);
           } else {
-            counter.textContent = current + (idx < 2 ? "+" : "");
+            counter.textContent = current + suffix;
           }
         }, stepTime);
       });
@@ -4098,40 +4093,48 @@
     }
 
     // ==========================================
-    // 6. VANILLA JS TYPEWRITER ANIMATION
+    // 6. VANILLA JS TYPEWRITER ANIMATION (GRAMMAR-SAFE)
     // ==========================================
+    const typedPrefixEl = document.getElementById('typed-prefix');
     const typedTextEl = document.getElementById('typed-text');
-    const rolesArray = ["Web Developer", "Agency Founder", "UI/UX Designer"];
+    const rolesArray = [
+      { article: "a", title: "Web Developer" },
+      { article: "an", title: "Agency Founder" },
+      { article: "a", title: "UI/UX Designer" }
+    ];
     let wordIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
+    let charIndex = rolesArray[0].title.length;
+    let isDeleting = true;
 
     function typewriter() {
-      const currentWord = rolesArray[wordIndex];
+      const currentRole = rolesArray[wordIndex];
+      if (typedPrefixEl) {
+        typedPrefixEl.textContent = `I'm ${currentRole.article}\u00A0`;
+      }
       if (isDeleting) {
-        typedTextEl.textContent = currentWord.substring(0, charIndex - 1);
+        typedTextEl.textContent = currentRole.title.substring(0, charIndex - 1);
         charIndex--;
       } else {
-        typedTextEl.textContent = currentWord.substring(0, charIndex + 1);
+        typedTextEl.textContent = currentRole.title.substring(0, charIndex + 1);
         charIndex++;
       }
 
       let timeoutVal = isDeleting ? 50 : 90;
 
-      if (!isDeleting && charIndex === currentWord.length) {
-        timeoutVal = 1800; // Complete pause
+      if (!isDeleting && charIndex === currentRole.title.length) {
+        timeoutVal = 1800;
         isDeleting = true;
       } else if (isDeleting && charIndex === 0) {
         isDeleting = false;
         wordIndex = (wordIndex + 1) % rolesArray.length;
-        timeoutVal = 400; // Short pause before starting next word
+        timeoutVal = 400;
       }
 
       setTimeout(typewriter, timeoutVal);
     }
 
-    if (typedTextEl) {
-      setTimeout(typewriter, 600);
+    if (typedTextEl && !prefersReducedMotion) {
+      setTimeout(typewriter, 1800);
     }
 
     // ==========================================
@@ -4218,14 +4221,24 @@
     function openMobileMenu() {
       mobileMenu.classList.add('open');
       hamburger.classList.add('open');
+      hamburger.setAttribute('aria-expanded', 'true');
       document.body.classList.add('loading');
+      mobileMenuClose.focus();
     }
 
     function closeMobileMenu() {
       mobileMenu.classList.remove('open');
       hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
       document.body.classList.remove('loading');
+      hamburger.focus();
     }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+        closeMobileMenu();
+      }
+    });
 
     hamburger.addEventListener('click', () => {
       if (mobileMenu.classList.contains('open')) {
@@ -4326,9 +4339,17 @@
       });
     }
 
-    window.addEventListener('scroll', updateTimelineProgress);
-    window.addEventListener('resize', updateTimelineProgress);
-    setTimeout(updateTimelineProgress, 100);
+    let timelineRafPending = false;
+    window.addEventListener('scroll', () => {
+      if (!timelineRafPending) {
+        timelineRafPending = true;
+        requestAnimationFrame(() => {
+          updateTimelineProgress();
+          timelineRafPending = false;
+        });
+      }
+    }, { passive: true });
+    window.addEventListener('resize', updateTimelineProgress, { passive: true });
 
     // Removed projects carousel drag & touch scroll logic
 
@@ -4344,14 +4365,18 @@
         document.querySelectorAll('.faq-item').forEach(otherItem => {
           if (otherItem !== item) {
             otherItem.classList.remove('active');
+            const otherBtn = otherItem.querySelector('.faq-question');
+            if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
           }
         });
         
         // Toggle the clicked one
         if (isActive) {
           item.classList.remove('active');
+          questionBtn.setAttribute('aria-expanded', 'false');
         } else {
           item.classList.add('active');
+          questionBtn.setAttribute('aria-expanded', 'true');
         }
       });
     });
