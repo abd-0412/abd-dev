@@ -427,6 +427,10 @@
       height: 100vh !important;
     }
 
+    body.menu-open {
+      overflow: hidden !important;
+    }
+
     /* Case Study Page styling */
     .hero-section {
       padding-top: 10rem;
@@ -964,13 +968,13 @@
     function openMobileMenu() {
       mobileMenu.classList.add('open');
       hamburger.classList.add('open');
-      document.body.classList.add('loading');
+      document.body.classList.add('menu-open');
     }
 
     function closeMobileMenu() {
       mobileMenu.classList.remove('open');
       hamburger.classList.remove('open');
-      document.body.classList.remove('loading');
+      document.body.classList.remove('menu-open');
     }
 
     hamburger.addEventListener('click', () => {
